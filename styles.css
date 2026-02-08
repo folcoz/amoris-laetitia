@@ -1,0 +1,470 @@
+:root {
+  --primary-color: #D4AF37;
+  /* Metallic Gold */
+  --primary-dark: #B59328;
+  --text-color: #2D3436;
+  --text-light: #636E72;
+  --bg-color: #FDFAF6;
+  /* Warm off-white */
+  --card-bg: #FFFFFF;
+
+  /* DEFAULT DARK OVERLAY (Cinema Mode) */
+  --overlay-bg: rgba(0, 0, 0, 0.85);
+  --modal-bg: #1e1e1e;
+  --modal-text: #f5f5f5;
+  --modal-border: rgba(255, 255, 255, 0.1);
+  --pill-text: rgba(255, 255, 255, 0.4);
+  --pill-border: rgba(255, 255, 255, 0.1);
+  --quote-color: rgba(255, 255, 255, 0.95);
+  --question-color: rgba(255, 255, 255, 0.8);
+  --close-btn: rgba(255, 255, 255, 0.5);
+  --btn-secondary-bg: rgba(255, 255, 255, 0.1);
+  --btn-secondary-text: rgba(255, 255, 255, 0.8);
+
+  --font-heading: 'Playfair Display', serif;
+  --font-body: 'Inter', sans-serif;
+
+  --transition: all 0.3s ease;
+}
+
+body.light-mode {
+  /* LIGHT OVERLAY (Presentation Mode) */
+  --overlay-bg: rgba(245, 245, 245, 0.95);
+  --modal-bg: #FFFFFF;
+  --modal-text: #2D3436;
+  --modal-border: rgba(0, 0, 0, 0.1);
+  --pill-text: #636E72;
+  --pill-border: rgba(0, 0, 0, 0.2);
+  --quote-color: #2D3436;
+  --question-color: #4A4A4A;
+  --close-btn: #636E72;
+  --btn-secondary-bg: rgba(0, 0, 0, 0.05);
+  --btn-secondary-text: #2D3436;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  overflow: hidden;
+  /* Prevent scroll */
+}
+
+/* THEME TOGGLE */
+.theme-toggle-btn {
+  position: fixed;
+  top: 2rem;
+  right: 2rem;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(5px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: white;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 50%;
+  cursor: pointer;
+  z-index: 2000;
+  font-size: 1.2rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.theme-toggle-btn:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: rotate(15deg);
+}
+
+/* When in light mode AND modal is open (we need to add a class to body via JS when modal opens), 
+   make button dark so it's visible on light overlay. 
+   Otherwise (on Hero), keep it white. */
+body.light-mode.modal-open .theme-toggle-btn {
+  color: #2D3436;
+  border-color: rgba(0, 0, 0, 0.1);
+  background: rgba(0, 0, 0, 0.05);
+}
+
+/* HERO */
+.hero {
+  height: 100vh;
+  width: 100%;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: white;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg, rgba(0, 0, 0, 0.4) 0%, rgba(45, 52, 54, 0.3) 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 800px;
+}
+
+.hero h1 {
+  font-size: 5rem;
+  font-family: var(--font-heading);
+  margin-bottom: 0.5rem;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.subtitle {
+  font-size: 1.5rem;
+  font-weight: 300;
+  margin-bottom: 3rem;
+  font-style: italic;
+  font-family: var(--font-heading);
+}
+
+.eyebrow {
+  font-family: var(--font-body);
+  font-weight: 300;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  display: block;
+  margin-bottom: 1rem;
+  opacity: 0.9;
+}
+
+/* BUTTONS */
+.btn {
+  display: inline-block;
+  padding: 1.2rem 3rem;
+  border-radius: 50px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  transition: var(--transition);
+  cursor: pointer;
+  text-transform: uppercase;
+  font-size: 1rem;
+  border: none;
+  outline: none;
+}
+
+.btn-primary {
+  background-color: var(--primary-color);
+  color: white;
+  box-shadow: 0 4px 15px rgba(212, 175, 55, 0.4);
+}
+
+.btn-primary:hover {
+  background-color: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(212, 175, 55, 0.5);
+}
+
+.pulse-btn {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.7);
+  }
+
+  70% {
+    box-shadow: 0 0 0 10px rgba(212, 175, 55, 0);
+  }
+
+  100% {
+    box-shadow: 0 0 0 0 rgba(212, 175, 55, 0);
+  }
+}
+
+/* MODAL */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--overlay-bg);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  /* Stack category pills and modal content vertically */
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  gap: 2rem;
+  /* Space between pills and modal content */
+}
+
+.modal-overlay.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* CATEGORY ANIMATION PILLS */
+.category-pills-container {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  width: 100%;
+  max-width: 900px;
+}
+
+.category-pill {
+  background: transparent;
+  border: 1px solid var(--pill-border);
+  color: var(--pill-text);
+  padding: 1rem 2rem;
+  border-radius: 50px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.9rem;
+  transition: all 0.1s linear;
+  /* Quick transition for cycle */
+  text-align: center;
+}
+
+.category-pill.highlight {
+  background: var(--primary-color);
+  color: #fff !important;
+  /* Always white on gold */
+  border-color: var(--primary-color);
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
+  transform: scale(1.05);
+}
+
+.modal-content {
+  background: var(--modal-bg);
+  /* Dark theme card */
+  color: var(--modal-text);
+  padding: 3rem;
+  border-radius: 16px;
+  max-width: 900px;
+  /* Increased from 700px */
+  width: 90%;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  position: relative;
+  transform: translateY(20px) scale(0.95);
+  transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), background 0.3s;
+  border: 1px solid var(--modal-border);
+  text-align: center;
+  min-height: 400px;
+  /* Ensure content doesn't jump too much */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  /* Center content vertically */
+}
+
+.modal-overlay.active .modal-content {
+  transform: translateY(0) scale(1);
+}
+
+.close-btn {
+  position: absolute;
+  top: 15px;
+  right: 20px;
+  font-size: 2rem;
+  background: none;
+  border: none;
+  color: var(--close-btn);
+  cursor: pointer;
+  transition: color 0.2s;
+  z-index: 10;
+}
+
+.close-btn:hover {
+  color: var(--primary-color);
+}
+
+/* CONTENT STYLES */
+.slot-machine-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  /* Left align for the blockquote border */
+  text-align: left;
+  justify-content: center;
+  width: 100%;
+  padding: 1rem;
+}
+
+.q-tag {
+  display: inline-block;
+  background: rgba(212, 175, 55, 0.2);
+  color: var(--primary-color);
+  padding: 0.3rem 0.8rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.quote-text {
+  font-family: var(--font-heading);
+  font-style: italic;
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+  color: var(--quote-color);
+  line-height: 1.4;
+  transition: opacity 0.3s;
+  border-left: 3px solid var(--primary-color);
+  padding-left: 1.5rem;
+}
+
+.question-text {
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  line-height: 1.8;
+  color: var(--question-color);
+  transition: opacity 0.3s;
+  padding-left: 0.5rem;
+  /* slight align */
+}
+
+/* SKELETON LOADING */
+.skeleton-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  animation: pulse-loading 1.5s infinite;
+}
+
+/* SKELETON LOADING - ADAPTIVE */
+.skeleton-line {
+  background: rgba(128, 128, 128, 0.2);
+  border-radius: 4px;
+  width: 100%;
+  height: 1rem;
+}
+
+.title-skeleton {
+  height: 2rem;
+  /* Bigger for quote */
+  width: 80%;
+  margin-bottom: 1rem;
+}
+
+.text-skeleton {
+  width: 90%;
+  height: 1rem;
+}
+
+.short {
+  width: 60%;
+}
+
+@keyframes pulse-loading {
+  0% {
+    opacity: 0.3;
+  }
+
+  50% {
+    opacity: 0.6;
+  }
+
+  100% {
+    opacity: 0.3;
+  }
+}
+
+.modal-actions {
+  margin-top: 2rem;
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.modal-content.ready .modal-actions {
+  opacity: 1;
+}
+
+.btn-secondary-dark {
+  background: var(--btn-secondary-bg);
+  color: var(--btn-secondary-text);
+  border: 1px solid var(--modal-border);
+  padding: 0.8rem 1.5rem;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.btn-secondary-dark:hover {
+  background: rgba(212, 175, 55, 0.1);
+  color: var(--primary-color);
+}
+
+/* ANIMATIONS */
+.fade-in-up {
+  opacity: 0;
+  transform: translateY(30px);
+  animation: fadeInUp 1s forwards;
+}
+
+@keyframes fadeInUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.delay-1 {
+  animation-delay: 0.2s;
+}
+
+.delay-2 {
+  animation-delay: 0.4s;
+}
+
+.delay-3 {
+  animation-delay: 0.6s;
+}
+
+/* MEDIA QUERIES */
+@media (max-width: 768px) {
+  .hero h1 {
+    font-size: 3rem;
+  }
+
+  .category-pills-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .category-pill {
+    width: 100%;
+    max-width: 300px;
+    padding: 0.8rem;
+  }
+
+  .modal-content {
+    padding: 2rem;
+    width: 95%;
+    max-width: 95%;
+  }
+
+  .quote-text {
+    font-size: 1.2rem;
+  }
+}

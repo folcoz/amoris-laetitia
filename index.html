@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amoris Laetitia: Reflexión Aleatoria</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <!-- HERO -->
+    <header class="hero" style="background-image: url('hero.png');">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <span class="eyebrow fade-in-up">Exhortación Apostólica</span>
+            <h1 class="fade-in-up delay-1">Amoris Laetitia</h1>
+            <p class="subtitle fade-in-up delay-2">El Amor en la Familia &mdash; Reflexiones</p>
+            <div class="hero-actions fade-in-up delay-3">
+                <button id="randomBtn" class="btn btn-primary pulse-btn">
+                    <i class="fas fa-dice"></i> Descubrir una Pregunta
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- THEME TOGGLE -->
+    <button id="themeToggle" class="theme-toggle-btn" title="Cambiar Tema">
+        <i class="fas fa-sun"></i>
+    </button>
+
+    <!-- MODAL -->
+    <div id="modalOverlay" class="modal-overlay">
+        
+        <!-- CATEGORY PILLS (Roulette) -->
+        <div class="category-pills-container">
+            <div class="category-pill" data-index="0">Identidad y Sacramento</div>
+            <div class="category-pill" data-index="1">Fecundidad y Misión</div>
+            <div class="category-pill" data-index="2">Iglesia Doméstica</div>
+        </div>
+
+        <div class="modal-content">
+            <button id="closeModal" class="close-btn">&times;</button>
+            
+            <div class="slot-machine-container">
+                
+                <div class="slot-reel" id="questionReel">
+                    <!-- Placeholder State -->
+                    <div id="loadingState" class="skeleton-container">
+                        <div class="skeleton-line title-skeleton"></div>
+                        <div class="skeleton-line text-skeleton"></div>
+                        <div class="skeleton-line text-skeleton"></div>
+                        <div class="skeleton-line text-skeleton short"></div>
+                    </div>
+
+                    <!-- Final Content State -->
+                    <div id="contentState" style="display: none;">
+                        <span class="q-tag"></span>
+                        <blockquote class="quote-text">...</blockquote>
+                        <p class="question-text">...</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-actions">
+                 <button id="reshuffleBtn" class="btn btn-secondary-dark">Otra vez <i class="fas fa-redo"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
