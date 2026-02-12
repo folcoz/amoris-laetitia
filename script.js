@@ -2,27 +2,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
   const blocks = [
     {
-      name: "Identidad y Sacramento",
+      name: "Cristo y Sacramento",
       questions: [
         {
           title: "El Matrimonio como Don",
           quote: "«Todo lo que Dios ha creado es bueno... El matrimonio es un don del Señor». (cf. #61)",
-          text: "¿Seguimos percibiendo a nuestro cónyuge y nuestra unión como un 'regalo' precioso de Dios, o la rutina ha oscurecido esta verdad? ¿Cómo podemos 'cuidar este don divino' hoy?"
+          text: "¿Seguimos percibiendo a nuestro cónyuge y nuestra unión como un regalo precioso de Dios, o la rutina ha oscurecido esta verdad? ¿Cómo podemos cuidar este don divino hoy?"
         },
         {
           title: "Indisolubilidad como Gracia",
           quote: "«La indisolubilidad... sana y transforma el corazón endurecido». (cf. #62)",
-          text: "¿En qué momentos sentimos que fue la Gracia de Dios (y no solo nuestras fuerzas) la que sostuvo nuestra unión? ¿Cómo hemos experimentado que Dios 'sana el corazón' para poder perdonar?"
+          text: "¿Hemos sentido en algún momento que fue la Gracia de Dios (y no solo nuestras fuerzas) la que sostuvo nuestra unión? ¿Cómo hemos experimentado que Dios sana el corazón, nos sostiene y nos ayuda a perdonar?"
         },
         {
           title: "Imagen de la Trinidad",
           quote: "«La familia es imagen de Dios, que... es comunión de personas». (cf. #71)",
-          text: "¿Qué rasgo del amor de Dios (la comunión, el servicio, el perdón, la alegría) creemos que nuestro matrimonio refleja mejor a nuestros hijos y amigos?"
+          text: "¿Qué rasgo del amor de Dios (la comunión, el servicio, el perdón, la alegría) creemos que nuestro matrimonio refleja mejor?"
         },
         {
           title: "Cristo en el Hogar",
           quote: "«Cristo Señor sale al encuentro de los esposos cristianos... y permanece con ellos». (cf. #73)",
-          text: "¿Tenemos conciencia real de que Cristo habita en nuestra casa? ¿Cómo cultivamos hoy la oración conjunta para no perder de vista que Él 'permanece con nosotros'?"
+          text: "¿Tenemos conciencia real de que Cristo habita en nuestra casa? ¿Cómo cultivamos hoy la oración conjunta para no perder de vista que Él permanece con nosotros?"
         },
         {
           title: "Ministros del Amor",
@@ -45,30 +45,30 @@ document.addEventListener('DOMContentLoaded', () => {
           text: "¿Cómo enfrentamos la brecha entre los valores de nuestra familia y los de la sociedad? ¿Sentimos desánimo o nos sentimos llamados a ser guías firmes?"
         },
         {
-          title: "Ministros Educativos",
-          quote: "«Quienes han recibido el sacramento... se convierten en verdaderos ministros educativos». (cf. #85)",
-          text: "¿Hemos delegado demasiado la formación moral y de fe, o asumimos nuestro rol 'insustituible' de ser sus principales educadores?"
+          title: "Educar con el Testimonio",
+          quote: "«Los padres... ministros educativos... cuando forman a sus hijos edifican la Iglesia». (cf. #85)",
+          text: "Con hijos ya mayores, educamos más con el 'ser' que con el 'decir'. ¿Es nuestro estilo de vida una fuente de inspiración para nuestros hijos?"
         },
         {
           title: "Hijo: Don, no Derecho",
           quote: "«El hijo... no es un derecho sino un don». (cf. #81)",
-          text: "¿Cómo hemos vivido la gratuidad de la vida? Si la etapa de crianza pasó, ¿de qué formas nuevas nos llama Dios a ser fecundos y 'padres' hoy?"
+          text: "¿Cómo hemos vivido la gratuidad de la vida? Pasada la etapa de crianza, ¿de qué formas nuevas nos llama Dios a ser fecundos hoy?"
         },
         {
           title: "Cultura de Vida",
           quote: "«La familia protege la vida en todas sus etapas y también en su ocaso». (cf. #83)",
-          text: "¿Es nuestro hogar un verdadero 'santuario de la vida'? ¿Cómo cuidamos a los miembros más débiles de nuestra familia extendida?"
+          text: "¿Es nuestro hogar un verdadero 'santuario de la vida'? ¿Cómo cuidamos a los miembros más débiles de nuestra familia?"
         },
         {
           title: "Mentalidad Antinatalista",
           quote: "«Se está difundiendo una mentalidad que reduce la generación de la vida a una variable de proyectos individuales». (cf. #82)",
-          text: "En un mundo individualista, ¿cómo damos testimonio de que la generosidad y la apertura a la vida traen alegría?"
-        },
-        {
-          title: "Colaboración Escuela-Familia",
-          quote: "«La escuela no sustituye a los padres sino que los complementa». (cf. #84)",
-          text: "¿Cómo podemos reconstruir la alianza entre familia y otros entornos? ¿Actuamos como protagonistas activos o espectadores pasivos?"
+          text: "En un mundo individualista, ¿cómo podemos dar testimonio de que la generosidad y la apertura a la vida traen alegría?"
         }
+        // {
+        //   title: "Colaboración Escuela-Familia",
+        //   quote: "«La escuela no sustituye a los padres sino que los complementa». (cf. #84)",
+        //   text: "¿Cómo podemos reconstruir la alianza entre familia y otros entornos? ¿Actuamos como protagonistas activos o espectadores pasivos?"
+        // }
       ]
     },
     {
@@ -77,12 +77,12 @@ document.addEventListener('DOMContentLoaded', () => {
         {
           title: "Familia de Familias",
           quote: "«La Iglesia es un bien para la familia, la familia es un bien para la Iglesia». (cf. #87)",
-          text: "¿Sentimos que nuestro matrimonio es un 'bien' para la parroquia? ¿Nos implicamos para enriquecer a la comunidad?"
+          text: "¿Sentimos que nuestro matrimonio es un bien para la parroquia? ¿Nos implicamos para enriquecer a la comunidad?"
         },
         {
           title: "Acogida y Compasión",
           quote: "«La Iglesia mira con amor a quienes participan en su vida de modo imperfecto». (cf. #78)",
-          text: "¿Tenemos una mirada de juicio o de acogida compasiva hacia matrimonios en crisis? ¿Cómo podemos ser 'hospital de campaña'?"
+          text: "¿Tenemos una mirada de juicio o de acogida compasiva hacia matrimonios en crisis?"
         },
         {
           title: "Semillas del Verbo",
@@ -92,12 +92,12 @@ document.addEventListener('DOMContentLoaded', () => {
         {
           title: "Luz en la Oscuridad",
           quote: "«Cada familia... puede llegar a ser una luz en la oscuridad del mundo». (cf. #66)",
-          text: "¿Nuestro hogar es un refugio abierto donde otros pueden experimentar el 'perfume a familia' de Nazaret?"
+          text: "¿Nuestro hogar es un refugio abierto donde otros pueden percibir la luz de Cristo?"
         },
         {
           title: "Alegría del Amor",
           quote: "«En este amor celebran sus momentos felices y se apoyan en los episodios difíciles». (cf. #88)",
-          text: "¿Qué 'fruto' o alegría concreta de nuestra convivencia madura nos gustaría compartir con parejas jóvenes para darles esperanza?"
+          text: "¿Qué fruto o alegría concreta de nuestra convivencia madura nos gustaría compartir con parejas jóvenes para darles esperanza en momentos difíciles?"
         },
         {
           title: "Reciprocidad Vital",
